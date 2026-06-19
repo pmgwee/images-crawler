@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Instagram Media Crawler</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">⬇️</span>
+      <div>
+        <h1>Instagram Media Crawler</h1>
+        <p class="tag">Preview your posts and download them at full stored quality.</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Quality / usage notice -->
+    <details class="notice" open>
+      <summary>Before you start — quick notes</summary>
+      <ul>
+        <li><b>Quality:</b> Instagram compresses photos to ~1080px on upload, so this downloads its stored version with <i>no extra compression</i> — but it can't beat what Instagram kept. True originals only live on your phone.</li>
+        <li><b>Login required:</b> Instagram needs a logged-in session even to read public profiles. Log in with your own account below (a session is saved &amp; reused).</li>
+        <li><b>Rate limits:</b> Instagram throttles aggressively. Keep "max posts" modest; if you get blocked, wait a few minutes.</li>
+        <li><b>Other people's accounts:</b> for personal use only — respect copyright, don't redistribute.</li>
+      </ul>
+    </details>
+
+    <!-- Session / login -->
+    <section class="panel" id="session-panel">
+      <div class="panel-head">
+        <h2>Account</h2>
+        <span id="session-status" class="pill pill-muted">checking…</span>
+      </div>
+      <div class="row" id="login-form">
+        <input id="login-user" type="text" placeholder="your instagram username" autocomplete="username" />
+        <input id="login-pass" type="password" placeholder="password (blank = use saved session)" autocomplete="current-password" />
+        <button id="btn-login" class="btn">Log in</button>
+        <button id="btn-cookies" class="btn btn-ghost" title="Reads your logged-in browser session (needs browser_cookie3)">Import from browser</button>
+        <button id="btn-logout" class="btn btn-ghost hidden">Log out</button>
+      </div>
+      <div class="row hidden" id="twofa-form">
+        <input id="twofa-code" type="text" inputmode="numeric" placeholder="6-digit 2FA code" />
+        <button id="btn-2fa" class="btn">Verify code</button>
+      </div>
+    </section>
+
+    <!-- Crawl controls -->
+    <section class="panel">
+      <div class="panel-head"><h2>Crawl</h2></div>
+      <div class="row">
+        <input id="target" class="grow" type="text"
+               placeholder="profile URL, @handle, username, or a post/reel URL" />
+        <input id="max-posts" type="number" min="1" max="500" value="24"
+               placeholder="posts (1–500)"
+               title="How many of the target's posts to scan (1–500). Keep it modest — Instagram throttles aggressively and large values can get you temporarily rate-limited." />
+        <button id="btn-crawl" class="btn btn-primary">Crawl</button>
+      </div>
+      <div class="row filters">
+        <span class="filters-label">Show:</span>
+        <label><input type="checkbox" class="type-filter" value="post" checked /> Posts</label>
+        <label><input type="checkbox" class="type-filter" value="video" checked /> Videos</label>
+        <label><input type="checkbox" class="type-filter" value="reel" checked /> Reels</label>
+      </div>
+    </section>
+
+    <div id="message" class="message hidden"></div>
+
+    <section id="results" class="grid"></section>
+  </main>
+
+  <!-- Block detail modal -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h3 id="modal-title">Post</h3>
+          <p id="modal-meta" class="modal-meta"></p>
+        </div>
+        <div class="modal-actions">
+          <a id="modal-zip" class="btn btn-primary" href="#" download>Download all (zip)</a>
+          <button id="modal-close" class="btn btn-ghost">✕</button>
+        </div>
+      </div>
+      <p id="modal-caption" class="modal-caption"></p>
+      <div id="modal-items" class="item-grid"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

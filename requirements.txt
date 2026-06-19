@@ -1,0 +1,9 @@
+fastapi>=0.110
+uvicorn[standard]>=0.27
+instaloader>=4.14
+requests>=2.31
+pydantic>=2.5
+
+# Optional: enables "Import from browser" login (reads cookies from your
+# logged-in Firefox/Chrome). Install separately if you want that feature:
+#   pip install browser_cookie3
